@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Тест словарного запаса</title>
+<style>
+:root{--bg:#0c0c0d;--c1:#161618;--c2:#1f1f22;--ln:#2c2c30;--tx:#f3f1ee;--mu:#8e8e95;--or:#ff7a1a;--or2:#ff9d52;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;justify-content:center;align-items:center;gap:8px;max-width:720px;margin:0 auto;padding:14px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.5px}.logo b{color:var(--or)}
+nav{display:flex;gap:4px;background:var(--c1);padding:4px;border-radius:12px}
+nav button{background:none;border:0;color:var(--mu);padding:8px 14px;border-radius:9px;font:inherit;font-size:14px;cursor:pointer;transition:.2s}
+nav button.on{background:var(--or);color:#111;font-weight:600}
+main{max-width:720px;margin:0 auto;padding:22px 16px 40px}
+.card{background:var(--c1);border:1px solid var(--ln);border-radius:16px;padding:20px;margin-bottom:14px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:30px;margin:6px 0 10px;letter-spacing:-.8px;line-height:1.15}h2{font-size:21px;margin:8px 0 14px;line-height:1.3;letter-spacing:-.3px;font-weight:650}
+p{margin:6px 0}.mu{color:var(--mu)}.or{color:var(--or)}
+button{font:inherit}
+.btn{background:var(--or);color:#111;border:0;border-radius:12px;padding:13px 22px;font-weight:700;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--or2);box-shadow:0 0 0 3px #ff7a1a33}.btn:active{box-shadow:0 0 0 5px #ff7a1a44}.btn:disabled{opacity:.4;cursor:default;transform:none}
+.ghost{background:none;color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:12px 18px;cursor:pointer;transition:.2s}.ghost:hover{border-color:var(--or);color:var(--or)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chip{border:1px solid var(--ln);background:none;color:var(--mu);padding:8px 13px;border-radius:99px;cursor:pointer;font-size:14px;transition:.2s}.chip.on{border-color:var(--or);color:var(--or);background:#ff7a1a14}
+.bar,.tr{height:6px;background:var(--c2);border-radius:9px;overflow:hidden}.bar i,.tr i{display:block;height:100%;width:0;background:var(--or);border-radius:9px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.meta{display:flex;justify-content:space-between;margin:10px 0;font-size:13px;color:var(--mu)}
+.tag{font-size:12px;color:var(--or);border:1px solid #ff7a1a55;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.type{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--mu);margin-top:6px}
+.opt{display:block;width:100%;text-align:left;background:var(--c2);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:13px 15px;margin:8px 0;cursor:pointer;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--or);transform:translateX(3px)}.opt:disabled{cursor:default}
+.opt.sel{border-color:var(--or);background:#ff7a1a1f;box-shadow:0 0 0 3px #ff7a1a33;transform:translateX(3px)}.opt.ok{border-color:var(--or);background:#ff7a1a22}.opt.bad{border-style:dashed;color:var(--mu);text-decoration:line-through}
+.fb{border-left:3px solid var(--mu);background:var(--c2);padding:12px 14px;border-radius:8px;margin:14px 0 4px;animation:in .3s}.fb.g{border-color:var(--or)}
+.gauge{position:relative;height:14px;background:var(--c2);border-radius:9px;margin:26px 0 8px}.gauge i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#7a3a0c,var(--or));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.gl{display:flex;justify-content:space-between;font-size:11px;color:var(--mu)}.gl span{flex:1;text-align:center}
+.big{font-size:64px;font-weight:800;color:var(--or);line-height:1;letter-spacing:-2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.st{background:var(--c2);border-radius:12px;padding:13px}.st b{display:block;font-size:20px}.st span{font-size:12px;color:var(--mu)}
+.br{display:grid;grid-template-columns:minmax(90px,38%) 1fr 36px;gap:10px;align-items:center;margin:9px 0;font-size:14px}.br em{font-style:normal;color:var(--mu);font-size:12px;text-align:right}
+.w{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln)}.w p{color:var(--mu);margin:2px 0;font-size:14px}
+.star{background:none;border:0;color:var(--ln);font-size:22px;cursor:pointer;transition:.2s}.star.on{color:var(--or)}
+input{width:100%;background:var(--c1);border:1px solid var(--ln);border-radius:12px;color:var(--tx);padding:12px 14px;font:inherit;margin-bottom:10px}input:focus{outline:0;border-color:var(--or)}
+.fc{text-align:center;min-height:200px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+@media(max-width:480px){h1{font-size:25px}.big{font-size:52px}}
+
+html,body{overflow-x:hidden}body{overflow-wrap:break-word}main{max-width:820px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.hero .card{margin:0}
+.hl h1{font-size:32px}.facts{display:flex;gap:10px;margin:18px 0 14px}.facts div{flex:1;min-width:0;background:var(--c2);border-radius:12px;padding:10px 12px}.facts b{display:block;font-size:24px;color:var(--or)}.facts span{font-size:12px;color:var(--mu)}
+.lnk{color:var(--or);cursor:pointer;font-size:14px}.lnk:hover{text-decoration:underline}
+.len{display:grid;grid-template-columns:auto 1fr;gap:0 14px;width:100%;text-align:left;background:var(--c2);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:11px 14px;margin:8px 0;cursor:pointer;transition:.2s;font:inherit}
+.len b{grid-row:1/3;font-size:26px;color:var(--mu);align-self:center;min-width:34px}.len span{font-weight:600}.len em{font-style:normal;font-size:12px;color:var(--mu)}
+.len:hover{border-color:var(--or);transform:translateX(3px)}.len.on{border-color:var(--or);background:#ff7a1a1f;box-shadow:0 0 0 3px #ff7a1a33}.len.on b{color:var(--or)}
+.sh{margin:30px 0 14px;font-size:22px;letter-spacing:-.4px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:14px}.info .card{margin:0}.info .full{grid-column:1/-1}
+.info h3{margin:4px 0 8px;font-size:17px}.info .n{color:var(--or);font-size:13px;font-weight:700;letter-spacing:1px}.info p,.info li{color:var(--mu);font-size:14.5px}.info ul{padding-left:18px;margin:6px 0}.info li{margin:5px 0}.info li b{color:var(--tx)}
+.st{min-width:0}.st.wd{grid-column:1/-1}.st b{font-size:clamp(16px,4.8vw,20px);line-height:1.25;overflow-wrap:anywhere}
+.gl span{min-width:0;font-size:clamp(9px,2.7vw,11px);line-height:1.2;overflow-wrap:anywhere;padding:0 2px}
+@media(max-width:640px){.hero,.info{grid-template-columns:1fr}.hl h1{font-size:26px}.st.rg{grid-column:1/-1}.br{grid-template-columns:1fr auto;gap:5px 10px}.br span{grid-column:1;grid-row:1}.br em{grid-column:2;grid-row:1}.br .tr{grid-column:1/-1;grid-row:2}.card{padding:16px}.grid{gap:8px}.sh{font-size:19px}}
+.hl{display:flex;flex-direction:column;justify-content:center}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--c2);border:1px solid var(--ln);border-radius:16px;padding:4px;margin:10px 0 6px}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:12px;background:var(--or);box-shadow:0 0 0 3px #ff7a1a33;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.seg button{position:relative;z-index:1;background:none;border:0;color:var(--mu);padding:13px 4px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;font:inherit;transition:color .25s}
+.seg button b{font-size:26px;line-height:1.1;letter-spacing:-.5px}.seg button span{font-size:11px;letter-spacing:.3px}
+.seg button:hover:not(.on){color:var(--tx)}.seg button.on{color:#121212}
+.cap{font-size:13px;color:var(--mu);text-align:center;margin:8px 0 2px}.cap b{color:var(--tx);font-weight:600}.cap.f{animation:in .35s ease}
+.ghost:disabled{opacity:.35;border-color:var(--ln);color:var(--tx);cursor:default}
+.gl span+span{border-left:1px solid var(--ln)}.row.nav .ghost:hover:not(:disabled),.row.nav .ghost:active:not(:disabled),.row.nav .ghost:focus{border-color:var(--ln);color:var(--mu);background:none;box-shadow:none;transform:none;outline:none}.tp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.tp div{background:var(--c2);border-radius:12px;padding:12px 14px}.tp b{display:block;color:var(--tx);font-size:15px;margin-bottom:3px}.tp p{margin:0;font-size:14px}@media(max-width:640px){.tp{grid-template-columns:1fr}}.row.nav{flex-wrap:nowrap}.row.nav .btn{flex:1}.row.nav .ghost{padding:12px 16px;white-space:nowrap;color:var(--mu);border-color:var(--ln)}
+</style></head><body>
+
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const sh=a=>{a=[...a];for(let i=a.length;i>1;){let j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const LS={g(k,d){try{let v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const P=s=>s.trim().split('\n').map(l=>l.split('|'));
+const LV=['Базовый','Средний','Продвинутый','Экспертный'];
+const CAT={o:'Общеупотребительная',k:'Книжная',n:'Научная',z:'Заимствованная',u:'Устаревшая',r:'Редкая',f:'Фразеологизмы',s:'Синонимы и антонимы',c:'Паронимы'};
+const TL={meaning:'Значение слова',reverse:'Слово по значению',syn:'Синоним',ant:'Антоним',fraz:'Фразеологизм',para:'Паронимы'};
+const W=P(`ностальгия|тоска по прошлому, по утраченному|1|z
+аргумент|довод, приводимый в доказательство чего-либо|1|k
+иллюзия|обманчивое, искажённое представление о чём-либо|1|o
+компромисс|соглашение на основе взаимных уступок|1|z
+эрудиция|глубокие и разносторонние познания|1|k
+пунктуальный|точный, аккуратный в соблюдении сроков|1|o
+лаконичный|краткий, выраженный в немногих словах|1|k
+ажиотаж|чрезмерное оживление, возбуждение вокруг чего-либо|1|z
+рутина|привычный, однообразный порядок действий|1|z
+инициатива|почин, побуждение к новым действиям|1|k
+эпитет|образное определение|2|n
+альтруизм|бескорыстная забота о благе других|2|k
+дилетант|человек, занимающийся делом без специальной подготовки|2|z
+скептик|человек, склонный ко всему относиться с сомнением|2|k
+консенсус|общее согласие по спорному вопросу|2|z
+индифферентный|равнодушный, безразличный|2|k
+сумбур|беспорядок, путаница|2|o
+пиетет|глубокое почтение, благоговение|2|z
+эклектика|механическое соединение разнородных элементов|2|n
+ретроспектива|взгляд в прошлое|2|z
+бренный|недолговечный, преходящий|2|k
+апатия|безразличие ко всему, вялость|2|n
+плагиат|присвоение чужого авторства|2|z
+ветхий|очень старый, обветшалый|2|o
+дихотомия|деление целого на две части|3|n
+апломб|излишняя самоуверенность|3|z
+квинтэссенция|самая суть, главное в чём-либо|3|k
+анахронизм|то, что не соответствует своей эпохе|3|n
+эфемерный|недолговечный, призрачный|3|k
+рефлексия|размышление над собственными переживаниями, самоанализ|3|n
+верификация|проверка истинности, подтверждение|3|n
+эпигон|подражатель, лишённый самостоятельности и творчества|3|k
+ригоризм|строгое, неуклонное следование принципам|3|k
+латентный|скрытый, не проявляющийся внешне|3|n
+эскапизм|уход от действительности|3|n
+эвфемизм|смягчающее слово или выражение вместо грубого|3|n
+апологет|ревностный защитник, сторонник чего-либо|3|k
+лепта|посильный вклад в общее дело|3|k
+вотчина|наследственное земельное владение|3|u
+перипетия|внезапная перемена, неожиданный поворот событий|3|k
+амфибология|двусмысленность, возникающая из-за неясного построения фразы|4|n
+велеречивый|склонный к многословным, высокопарным речам|4|r
+моветон|дурной тон, нарушение приличий|4|z
+индульгенция|отпущение грехов; перен. — освобождение от ответственности|4|k
+ипостась|лик, обличье, форма проявления чего-либо|4|k
+мздоимство|взяточничество|4|u
+чаяние|ожидание, надежда|4|u
+десница|правая рука|4|u
+шуйца|левая рука|4|u
+вития|оратор, красноречивый человек|4|u
+паче|более, больше|4|u
+сиречь|то есть|4|u
+вежды|веки|4|u
+челядь|слуги, дворня|4|u
+абулия|болезненное безволие|4|n
+энтропия|мера неупорядоченности системы|4|n
+инсинуация|злонамеренный вымысел, клевета|4|k
+имплицитный|подразумеваемый, не выраженный прямо|4|n
+рудимент|остаток, пережиток прошлого|4|n
+кручина|печаль, тоска|4|r
+оный|тот, этот|4|u
+деликатный|тактичный, бережный в обращении с людьми|1|o
+добросовестный|честно и старательно выполняющий свои обязанности|1|o
+конфликт|столкновение противоположных взглядов, интересов|1|z
+репутация|общее мнение о достоинствах и недостатках кого-либо|1|z
+авторитет|общепризнанное влияние, уважение|1|z
+интуиция|чутьё, постижение истины без доказательств|1|z
+традиция|обычай, передающийся от поколения к поколению|1|z
+дискуссия|публичное обсуждение спорного вопроса|1|z
+лояльный|благожелательный, терпимый; верный установленным порядкам|2|z
+тривиальный|банальный, избитый|2|z
+фиаско|полная неудача, провал|2|z
+нюанс|тонкий оттенок, едва заметное различие|2|z
+деградация|упадок, ухудшение|2|z
+спонтанный|возникающий сам собой, непроизвольный|2|k
+иерархия|расположение частей в порядке от высшего к низшему|2|k
+виртуоз|мастер, в совершенстве владеющий искусством|2|z
+стереотип|шаблонное, устоявшееся представление|2|z
+сентиментальный|чувствительный, склонный к умилению|2|z
+апелляция|обращение с просьбой пересмотреть решение|2|z
+универсальный|пригодный для разных целей, всеобъемлющий|2|z
+ортодоксальный|строго придерживающийся установленных взглядов|3|k
+конформизм|приспособленчество, пассивное принятие господствующих мнений|3|n
+эмпирический|основанный на опыте|3|n
+перманентный|постоянный, непрерывный|3|k
+гегемония|преобладание, руководящая роль|3|k
+катарсис|очищение, духовное просветление через сильное переживание|3|n
+антитеза|резкое противопоставление|3|n
+диссонанс|нестройное сочетание; перен. — разлад, несогласованность|3|n
+парадигма|исходная концептуальная схема, образец|3|n
+кульминация|высшая точка развития действия|3|k
+ксенофобия|нетерпимость к чужому, иностранному|3|n
+аффект|сильное кратковременное эмоциональное возбуждение|3|n
+эксплицитный|явно выраженный|4|n
+детерминизм|учение об обусловленности явлений причинами|4|n
+солипсизм|философское учение: реально существует лишь собственное «я»|4|n
+метонимия|замена названия предмета названием связанного с ним|4|n
+мытарство|мучительные хождения, тяжкие испытания|4|u
+смерд|в Древней Руси — зависимый крестьянин|4|u
+апокриф|сочинение, не признанное церковью подлинным|4|k
+тавтология|повторение того же другими словами|4|n
+плеоназм|употребление лишних, избыточных по смыслу слов|4|n
+оксюморон|сочетание противоположных по смыслу слов|4|n
+диатриба|резкая обличительная речь|4|k
+пасквиль|злобное сочинение, порочащее кого-либо|4|k
+прогноз|предсказание, предположение о будущем ходе чего-либо|1|z
+стимул|побуждение к действию|1|z
+оптимизм|жизнерадостный взгляд на жизнь, вера в лучшее|1|z
+масштаб|размер, размах чего-либо|1|z
+сарказм|едкая, язвительная насмешка|2|z
+резонанс|широкий отклик, общественная реакция|2|z
+парадокс|мнение или явление, резко расходящееся с привычным представлением|2|z
+доминировать|преобладать, господствовать|2|z
+тщеславие|стремление к почестям, славе|2|k
+лакуна|пробел, пропуск в тексте или знаниях|3|k
+апофеоз|высшая точка славы, торжественное завершение|3|k
+нонконформист|человек, не принимающий господствующих норм и взглядов|3|k
+амбивалентный|двойственный, содержащий противоположные чувства|3|n
+апория|трудноразрешимое противоречие в рассуждении|4|n
+перифраза|описательное выражение вместо прямого названия|4|n
+синекдоха|перенос значения с части на целое или наоборот|4|n
+анафора|единоначатие: повтор слов в начале строк|4|n
+вертоград|сад (устар., высок.)|4|u
+вран|ворон (устар.)|4|u`).map(([w,d,l,c])=>({w,d,l:+l,c}));
+const F=P(`спустя рукава|небрежно, халатно|1
+остаться с носом|ничего не получить, обмануться в ожиданиях|1
+положа руку на сердце|искренне, откровенно|1
+бить баклуши|бездельничать|2
+ахиллесова пята|уязвимое место|2
+сизифов труд|тяжёлая, бесконечная и бесплодная работа|2
+кануть в Лету|исчезнуть навсегда, быть забытым|2
+гордиев узел|сложная, запутанная задача|2
+вавилонское столпотворение|шум, беспорядок, неразбериха|2
+филькина грамота|ничего не значащий, недействительный документ|2
+притча во языцех|предмет всеобщих разговоров и пересудов|3
+казанская сирота|человек, прикидывающийся несчастным, обездоленным|3
+авгиевы конюшни|крайне запущенное, загрязнённое место или дело|3
+на птичьих правах|в неустойчивом, бесправном положении|3
+глас вопиющего в пустыне|тщетный призыв, не находящий отклика|3
+ни зги не видно|совершенно темно|4
+альфа и омега|начало и конец; основа, самое главное|4
+как снег на голову|совершенно неожиданно|1
+водить за нос|обманывать, вводить в заблуждение|1
+дамоклов меч|постоянно грозящая опасность|2
+после дождичка в четверг|неизвестно когда, никогда|2
+беречь как зеницу ока|очень бережно хранить|2
+между Сциллой и Харибдой|в положении, когда грозят опасности с двух сторон|3
+танталовы муки|страдания из-за недостижимости желаемого, которое рядом|3
+троянский конь|скрытая ловушка|3
+вилами по воде писано|ещё неясно, сомнительно|3
+ловить рыбу в мутной воде|извлекать выгоду из неразберихи|3`).map(([w,d,l])=>({w,d,l:+l,c:'f'}));
+const SY=`огромный|гигантский|крохотный,плотный,узкий,хрупкий|1
+храбрый|отважный|осторожный,хитрый,ленивый,скромный|1
+скудный|недостаточный|обильный,щедрый,ценный,стремительный|2
+прилежный|усердный|ленивый,суровый,весёлый,болтливый|2
+безмятежный|спокойный|тревожный,шумный,суетливый,нетерпеливый|2
+сетовать|жаловаться|радоваться,насмехаться,размышлять,ждать|3
+радеть|заботиться|роптать,скупиться,пренебрегать,дремать|3
+ветхий|обветшалый|прочный,нарядный,свежий,шумный|3
+зыбкий|неустойчивый|плотный,бескрайний,мутный,нарядный|4
+радушный|гостеприимный|праздный,нарочитый,шумный,усталый|4
+тщетный|напрасный|запоздалый,суетливый,вынужденный,бережный|4
+чванливый|высокомерный|разговорчивый,придирчивый,болтливый,проворный|4
+умный|разумный|глупый,хитрый,старый,шумный|1
+красивый|прекрасный|угрюмый,тесный,старый,громоздкий|1
+вдохновлять|воодушевлять|утомлять,пугать,обманывать,откладывать|2
+негодовать|возмущаться|удивляться,грустить,стыдиться,ожидать|2
+проницательный|прозорливый|рассеянный,осторожный,нерешительный,грубоватый|3
+замысловатый|затейливый|простой,пёстрый,неуклюжий,тусклый|3
+лицемерный|двуличный|откровенный,вежливый,осторожный,щедрый|3
+скорбеть|печалиться|торжествовать,негодовать,стремиться,выздоравливать|4`;
+const AN=`щедрый|скупой|добрый,богатый,весёлый,молчаливый|1
+усердный|нерадивый|старательный,вежливый,терпеливый,сердитый|2
+созидать|разрушать|строить,творить,украшать,ожидать|2
+явный|скрытый|очевидный,значительный,внезапный,тяжёлый|3
+миролюбивый|воинственный|тихий,терпеливый,послушный,пугливый|3
+рачительный|расточительный|бережливый,хозяйственный,ленивый,шумный|4
+мимолётный|длительный|краткий,случайный,быстрый,тихий|4
+умиротворённый|взбудораженный|спокойный,довольный,печальный,бедный|4
+отвага|трусость|смелость,стойкость,ловкость,хитрость|1
+изобилие|нехватка|богатство,избыток,порядок,тишина|2
+лаконичный|многословный|краткий,вежливый,сдержанный,равнодушный|3
+эфемерный|долговечный|мимолётный,призрачный,лёгкий,звонкий|4
+неприязненный|дружелюбный|враждебный,холодный,осторожный,ленивый|3`;
+const PA=`Мама ___ ребёнка и вывела гулять.|одела|надела|1|Одеть — кого-то; надеть — что-то на себя.
+Он ___ нас своим друзьям.|представил|предоставил|2|Представить — познакомить; предоставить — дать в распоряжение.
+Это очень ___ метод лечения.|эффективный|эффектный|2|Эффективный — дающий результат; эффектный — производящий впечатление.
+Купил ___ в бассейн на три месяца.|абонемент|абонент|2|Абонемент — документ на право пользования; абонент — пользователь услуг.
+Этот ___ не знал элементарных вещей.|невежда|невежа|3|Невежда — малообразованный человек; невежа — грубиян.
+Этот двигатель очень ___.|экономичный|экономный|3|Экономичный — выгодный в расходе; экономный — бережливый.
+Письмо вернулось к ___ — отправителю.|адресанту|адресату|4|Адресант — отправитель; адресат — получатель.
+Совет решил ___ новый проект.|обсудить|осудить|1|Обсудить — рассмотреть, обменяться мнениями; осудить — порицать или признать виновным.
+Предвыборная ___ набирала обороты.|кампания|компания|2|Кампания — ряд мероприятий для достижения цели; компания — группа людей или фирма.
+Это ___ поступок: он спас животное.|гуманный|гуманитарный|2|Гуманный — человечный; гуманитарный — относящийся к наукам о человеке и обществе.
+Он стал ___ конкурса.|дипломантом|дипломатом|3|Дипломант — получивший диплом на конкурсе; дипломат — работник дипломатической службы.
+Он — ___ в Канаде: приехал туда на постоянное жительство.|иммигрант|эмигрант|3|Иммигрант — въехавший в страну; эмигрант — выехавший из страны.`;
+const tk=s=>(s.toLowerCase().match(/[а-яё]{5,}/g)||[]).map(w=>w.slice(0,5)),cl=(a,b)=>{const A=tk(a);return tk(b).some(w=>A.includes(w))};
+const pool=[],PAL=[];
+const nb=(x,f)=>()=>W.filter(y=>y!==x&&Math.abs(y.l-x.l)<2).map(y=>({t:f(y),k:y.w,d:y.d,s:y.c===x.c}));
+W.forEach(x=>{
+ pool.push({k:x.w,t:'meaning',a:0,l:x.l,c:x.c,q:`Что означает слово «${x.w}»?`,ok:x.d,man:[],cand:nb(x,y=>y.d),cf:x.d,n:5,ex:`«${x.w}» — ${x.d}.`});
+ pool.push({k:x.w,t:'reverse',a:1,l:x.l,c:x.c,q:`Какое слово имеет значение: «${x.d}»?`,ok:x.w,man:[],cand:nb(x,y=>y.w),cf:x.d,n:5,ex:`«${x.w}» — ${x.d}.`})});
+F.forEach(x=>pool.push({k:x.w,t:'fraz',a:0,l:x.l,c:'f',q:`Что значит выражение «${x.w}»?`,ok:x.d,man:[],cand:()=>F.filter(y=>y!==x).map(y=>({t:y.d,k:y.w,d:y.d,s:1})),cf:x.d,n:5,ex:`«${x.w}» — ${x.d}.`}));
+P(SY).forEach(([w,o,d,l])=>pool.push({k:w,t:'syn',a:0,l:+l,c:'s',q:`Выберите синоним к слову «${w}»`,ok:o,man:d.split(','),cand:()=>[],n:5,ex:`Синоним к «${w}» — «${o}».`}));
+P(AN).forEach(([w,o,d,l])=>pool.push({k:'a'+w,t:'ant',a:0,l:+l,c:'s',q:`Выберите антоним к слову «${w}»`,ok:o,man:d.split(','),cand:()=>[],n:5,ex:`Антоним к «${w}» — «${o}».`}));
+P(PA).forEach(([s,o,d,l,e])=>{PAL.push(o,d);pool.push({k:'p'+o,t:'para',a:1,l:+l,c:'c',q:`Выберите правильный вариант:<br><span class="mu">${s}</span>`,ok:o,man:[d],cand:()=>PAL.map(t=>({t,k:'p'+t,s:1})),n:4,ex:e})});
+const KEYS=new Set(pool.map(i=>i.k)).size;
+// подбор вариантов: без конфликтных по смыслу, с ротацией ранее показанных
+function mkOpts(it){const du=LS.g('lx_du',[]),sc=x=>(du.includes(x.k)?2:0)+(x.s?0:1),sn={};
+ const u=sh(it.cand()).filter(x=>x.t!==it.ok&&!it.man.includes(x.t)&&!sn[x.t]&&(sn[x.t]=1));
+ const g=u.filter(x=>!(x.d&&it.cf&&cl(x.d,it.cf))),b=u.filter(x=>!g.includes(x)),by=a=>a.sort((p,q)=>sc(p)-sc(q));
+ const ch=[...it.man.map(t=>({t,k:'m'+t})),...by(g),...by(b)].slice(0,it.n-1);
+ LS.s('lx_du',du.concat(ch.map(x=>x.k)).slice(-500));return sh([it.ok,...ch.map(x=>x.t)])}
+const B=[-1.6,-.5,.7,1.9],SZ=[7000,15000,25000,40000],sg=x=>1/(1+Math.exp(-x));
+function est(L){if(L.length<3)return null;let ts=[],ws=[];for(let t=-4;t<=4.001;t+=.05){let ll=-t*t/4.5;L.forEach(r=>{const g=1/r.n,p=g+(1-g)*sg(t-B[r.l-1]);ll+=Math.log(r.ok?p:1-p)});ts.push(t);ws.push(ll)}
+ const m=Math.max(...ws);ws=ws.map(w=>Math.exp(w-m));const s=ws.reduce((a,b)=>a+b);let mu=0,v=0;ws.forEach((w,i)=>mu+=w*ts[i]/s);ws.forEach((w,i)=>v+=w*(ts[i]-mu)**2/s);return{t:mu,sd:Math.sqrt(v)}}
+const size=t=>SZ.reduce((a,s,i)=>a+s*sg(t-B[i]),0),rd=n=>Math.round(n/500)*500,fmt=n=>n.toLocaleString('ru-RU');
+const rg=e=>e?`${fmt(rd(size(e.t-1.96*e.sd)))} – ${fmt(rd(size(e.t+1.96*e.sd)))}`:'мало данных';
+const lvOf=t=>t<-.9?0:t<.4?1:t<1.4?2:3,fd=ms=>{const s=Math.round(ms/1000);return`${s/60|0} мин ${s%60} с`};
+let S=null,NQ=30;
+const LEN={30:['≈ 10 минут','быстрый ориентир'],60:['≈ 20 минут','хорошая точность'],90:['≈ 30 минут','высокая точность']};
+function segUpd(){const ix=[30,60,90].indexOf(NQ);document.querySelectorAll('.seg button').forEach((o,j)=>o.classList.toggle('on',j===ix));const g=$('.seg i');if(g)g.style.transform=`translateX(${ix*100}%)`;const c=$('#cap');if(c){c.innerHTML=`<b>${LEN[NQ][0]}</b> · ${LEN[NQ][1]}`;c.classList.remove('f');void c.offsetWidth;c.classList.add('f')}}
+function intro(){app.innerHTML=`<div class="hero"><div class="card hl"><div class="type">Русский язык · адаптивный тест</div><h1>Насколько богат ваш словарный запас?</h1><p class="mu">Тест оценивает широту лексики — от общеупотребительных слов до редких, книжных и устаревших — и показывает результат со статистикой по категориям.</p><a class="lnk" data-act="more">Подробнее о методике ↓</a></div>
+<div class="card"><div class="type">Длина теста</div><div class="seg" role="radiogroup"><i style="transform:translateX(${[30,60,90].indexOf(NQ)*100}%)"></i>${[30,60,90].map(n=>`<button class="${NQ==n?'on':''}" role="radio" data-act="nq" data-v="${n}"><b>${n}</b><span>вопросов</span></button>`).join('')}</div><div class="cap f" id="cap"><b>${LEN[NQ][0]}</b> · ${LEN[NQ][1]}</div><div class="row"><button class="btn" data-act="go">Начать тест</button></div></div></div>
+<h2 class="sh" id="info">О тесте подробнее</h2><div class="info">
+<div class="card"><div class="n">01</div><h3>Цель теста</h3><p>Тест оценивает широту словарного запаса: понимаете ли вы значения слов разной редкости, различаете ли близкие по смыслу слова, знакомы ли с фразеологизмами, паронимами, книжной, научной и устаревшей лексикой. Это не проверка орфографии и не экзамен по грамотности.</p></div>
+<div class="card"><div class="n">02</div><h3>Как проходит тест</h3><ul><li>У каждого вопроса 4–5 вариантов ответа: пять в большинстве заданий, четыре в паронимах.</li><li>Выберите вариант и подтвердите его кнопкой «Выбрать»: до этого выбор можно менять.</li><li>«Не знаю» засчитывается как неверный ответ.</li><li>Сложность адаптируется: после двух верных ответов подряд растёт, после ошибки снижается.</li><li>Слова не повторяются внутри теста, а недавно показанные исключаются и в следующих.</li></ul></div>
+<div class="card full"><div class="n">03</div><h3>Четыре уровня сложности</h3><ul><li><b>Базовый</b> — общеупотребительная лексика.</li><li><b>Средний</b> — менее распространённые слова.</li><li><b>Продвинутый</b> — книжная, научная и публицистическая лексика.</li><li><b>Экспертный</b> — редкие, архаичные и узкоспециальные слова.</li></ul></div>
+<div class="card full"><div class="n">04</div><h3>Шесть типов заданий</h3><p>Один и тот же навык можно проверить по-разному, поэтому в тесте шесть типов заданий. Вместе они не дают оценке зависеть от одного приёма: узнать слово и уметь им пользоваться — не одно и то же.</p><div class="tp"><div><b>Значение слова</b><p>По слову нужно выбрать верное определение. Проверяет, понимаете ли вы слово, когда встречаете его в тексте или речи.</p></div><div><b>Слово по значению</b><p>По определению нужно найти само слово. Проверяет, можете ли вы вспомнить и подобрать нужное слово, а не только узнать его.</p></div><div><b>Синонимы</b><p>Нужно выбрать слово, близкое по смыслу. Показывает богатство смысловых связей и умение подобрать замену.</p></div><div><b>Антонимы</b><p>Нужно выбрать слово с противоположным значением. Проверяет, насколько точно вы чувствуете границы и оттенки значения.</p></div><div><b>Фразеологизмы</b><p>Нужно объяснить устойчивое выражение. Его смысл не складывается из значений отдельных слов, его нужно знать: это важная часть живой речи и литературы.</p></div><div><b>Паронимы</b><p>Нужно различить похожие по звучанию слова, например «одеть» и «надеть». Это частая зона ошибок, и задание проверяет точность употребления.</p></div></div></div>
+<div class="card"><div class="n">05</div><h3>Как считается результат</h3><p>Для каждого уровня заложена ожидаемая вероятность верного ответа, с поправкой на случайное угадывание (при пяти вариантах — 20%). По всем ответам вычисляется уровень владения лексикой и его погрешность. Из него получаются балл от 0 до 100, уровень и диапазон числа известных слов с 95% интервалом. Диапазон опирается на приблизительные размеры слоёв лексики, поэтому это ориентир, а не точный подсчёт.</p></div>
+<div class="card"><div class="n">06</div><h3>Число вопросов и точность</h3><p>30 вопросов дают быстрый ориентир с широким интервалом, 60 — хорошую точность, 90 — самую узкую оценку. Чем больше ответов, тем меньше влияют случайные ошибки и удачные догадки, и тем уже диапазон в итоге.</p></div>
+<div class="card full"><div class="n">07</div><h3>Как читать результат</h3><p>Балл и уровень показывают, на какой сложности вы отвечаете уверенно. Диапазон слов — приблизительная оценка объёма, а не точное число. Сильные и слабые стороны показывают, в каких категориях есть пробелы (категории с одним вопросом не учитываются). Результат зависит от внимания и состояния в этот день; для сравнения проходите тест с одинаковым числом вопросов.</p></div></div>`;scrollTo(0,0);SV()}
+function go(){let sn=LS.g('lx_seen',[]);const keep=Math.max(0,KEYS-NQ-15);sn=keep?sn.slice(-keep):[];S={n:0,N:NQ,lv:2,st:0,log:[],used:new Set(sn),sel:null,t0:Date.now(),pos:0,psel:null,dirty:0,pend:false};pickQ();showQ()}
+function pickQ(){const want=S.n%2,last=S.log.length?S.log[S.log.length-1].it.t:'',free=pool.filter(i=>!S.used.has(i.k));
+ const pk=f=>{for(let d=0;d<4;d++)for(const l of[S.lv-d,S.lv+d]){const c=free.filter(i=>i.l===l&&f(i));if(c.length)return c[Math.random()*c.length|0]}};
+ const it=pk(i=>i.a===want&&i.t!==last)||pk(i=>i.a===want)||pk(()=>1);S.used.add(it.k);LS.s('lx_seen',[...S.used]);S.cur=it;S.opts=mkOpts(it);S.sel=null;S.psel=null;S.pend=true;S.dirty=0}
+const replay=()=>{S.lv=2;S.st=0;S.log.forEach(r=>{if(r.ok){if(++S.st>=2){S.lv=Math.min(4,S.lv+1);S.st=0}}else{S.st=0;S.lv=Math.max(1,S.lv-1)}})};
+const qa=()=>S.pos<S.log.length?{it:S.log[S.pos].it,o:S.log[S.pos].opts}:{it:S.cur,o:S.opts};
+function showQ(){const{it,o}=qa(),p=S.pos;if(p<S.log.length)S.sel=S.log[p].sel;else if(S.sel==null&&S.psel!=null)S.sel=S.psel;
+ app.innerHTML=`<div class="card"><div class="bar"><i style="width:${S.log.length/S.N*100}%"></i></div><div class="meta"><span>Вопрос ${p+1} из ${S.N}</span><span class="tag">${LV[it.l-1]}</span></div><div class="type">${TL[it.t]}</div><h2>${it.q}</h2>${o.map((x,i)=>`<button class="opt ${S.sel===i?'sel':''}" data-act="sel" data-i="${i}">${x}</button>`).join('')}<button class="opt ${S.sel===-1?'sel':''}" style="color:var(--mu)" data-act="sel" data-i="-1">Не знаю</button><div class="row nav"><button class="ghost" data-act="back" ${p?'':'disabled'}>← Назад</button><button class="btn" id="cf" data-act="ok" ${S.sel==null?'disabled':''}>${p===S.N-1?'Завершить тест':'Выбрать'}</button></div></div>`;scrollTo(0,0);SV()}
+function ans(i){if(i==null)return;const{it,o}=qa(),ok=i>=0&&o[i]===it.ok,e={it,ok,n:o.length,l:it.l,pick:i<0?'не знаю':o[i],opts:o,sel:i};
+ if(S.pos<S.log.length){if(S.log[S.pos].ok!==ok)S.dirty=1;S.log[S.pos]=e}else{S.log.push(e);S.n=S.log.length;S.pend=false}
+ replay();S.sel=null;S.pos++;
+ if(S.pos>=S.N)return finish();
+ if(S.pos===S.log.length){if(!S.pend)pickQ();else if(S.dirty){S.used.delete(S.cur.k);pickQ()}}
+ showQ()}
+function back(){if(S.pos<1)return;if(S.pos===S.log.length)S.psel=S.sel;S.pos--;showQ()}
+function calc(){const L=S.log,ok=L.filter(r=>r.ok).length,e=est(L),sc=Math.round(100*sg(e.t-.2));
+ S.res={ok,acc:Math.round(ok/L.length*100),e,sc,lv:lvOf(e.t),pe:est(L.filter(r=>!r.it.a)),ae:est(L.filter(r=>r.it.a))}}
+function finish(){S.dur=Date.now()-S.t0;calc();S.phase='res';result()}
+const grp=f=>{const m={};S.log.forEach(r=>{const k=f(r);m[k]=m[k]||{n:0,ok:0};m[k].n++;m[k].ok+=r.ok});return Object.entries(m).map(([k,v])=>({k,...v,p:v.ok/v.n}))};
+const bars=a=>a.map(x=>`<div class="br"><span>${x.k}</span><div class="tr"><i data-w="${Math.round(x.p*100)}"></i></div><em>${x.ok}/${x.n}</em></div>`).join('');
+function result(){const r=S.res,cats=grp(x=>CAT[x.it.c]).sort((a,b)=>b.p-a.p),m2=cats.filter(c=>c.n>=2),best=m2.filter(c=>c.p>=.7),weak=m2.filter(c=>c.p<=.5);
+ const lvs=[1,2,3,4].map(l=>{const q=S.log.filter(x=>x.l===l);return{k:LV[l-1],n:q.length,ok:q.filter(x=>x.ok).length,p:q.length?q.filter(x=>x.ok).length/q.length:0}}).filter(x=>x.n);
+ app.innerHTML=`<div class="card"><div class="type">Ваш результат</div><div class="big">${r.sc}<span class="mu" style="font-size:22px">/100</span></div><h2>Уровень: <span class="or">${LV[r.lv]}</span></h2><div class="gauge"><i data-w="${r.sc}"></i></div><div class="gl">${LV.map(n=>`<span>${n}</span>`).join('')}</div>
+<div class="grid"><div class="st"><b>${r.acc}%</b><span>правильных ответов (${r.ok} из ${S.log.length})</span></div><div class="st"><b>${fd(S.dur)}</b><span>затрачено времени</span></div><div class="st wd"><b>≈ ${rg(r.e)}</b><span>слов в целом (95% интервал)</span></div><div class="st rg"><b>≈ ${rg(r.pe)}</b><span>пассивный словарь: понимаю</span></div><div class="st rg"><b>≈ ${rg(r.ae)}</b><span>активный: могу употребить</span></div><div class="st wd"><b>${S.N>=90?'высокая':S.N>=60?'хорошая':'ориентировочная'}</b><span>надёжность оценки (${S.N} вопросов)</span></div></div>
+<p class="mu" style="font-size:13px">Оценка модельная, не точный подсчёт: интервал сужается с ростом числа вопросов.</p></div>
+<div class="card"><b>Сильные и слабые стороны</b><p>Лучше всего: <span class="or">${best.map(x=>x.k).join(', ')||'—'}</span></p><p>Нужно подтянуть: ${weak.map(x=>x.k).join(', ')||'—'}</p><div style="margin-top:12px">${bars(cats)}</div></div>
+<div class="card"><b>По уровням сложности</b><div style="margin-top:8px">${bars(lvs)}</div><b>По типам заданий</b><div style="margin-top:8px">${bars(grp(x=>TL[x.it.t]))}</div></div>
+<div class="card"><details><summary style="cursor:pointer"><b>Разбор всех ответов (${S.log.length})</b></summary>${S.log.map((x,i)=>`<div class="w"><p style="color:var(--tx)">${i+1}. ${x.ok?'✓':'✕'} ${x.it.ex}${x.ok?'':` <span class="mu">Ваш ответ: «${x.pick}».</span>`}</p></div>`).join('')}</details></div>
+<div class="row"><button class="btn" data-act="again2">Пройти снова</button></div>`;scrollTo(0,0);
+ requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%'),60));SV()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,d=b.dataset;
+ if(a==='more')$('#info').scrollIntoView({behavior:'smooth'});else if(a==='nq'){NQ=+d.v;segUpd();SV()}else if(a==='go')go();
+ else if(a==='sel'){S.sel=+d.i;document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o===b));$('#cf').disabled=false;SV()}
+ else if(a==='ok')ans(S.sel);else if(a==='back')back();else if(a==='again2'){S=null;intro()}});
+function LD(){try{let v=LS.g('lx_state',null);if(!v&&/^lx:/.test(window.name))v=JSON.parse(window.name.slice(3));return v&&Date.now()-v.ts<18e5?v:null}catch(e){return null}}
+function SV(){try{const v={ts:Date.now(),y:scrollY,NQ};if(S)Object.assign(v,{S:1,n:S.n,N:S.N,lv:S.lv,st:S.st,used:[...S.used],sel:S.sel,t0:S.t0,dur:S.dur,phase:S.phase,opts:S.opts,cur:S.cur&&[S.cur.k,S.cur.t],pos:S.pos,psel:S.psel,dirty:S.dirty,pend:S.pend,log:S.log.map(r=>[r.it.k,r.it.t,r.ok,r.n,r.l,r.pick,r.opts,r.sel])});LS.s('lx_state',v);window.name='lx:'+JSON.stringify(v)}catch(e){}}
+let tm;addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(SV,120)},{passive:true});addEventListener('pagehide',SV);
+const find=(k,t)=>pool.find(i=>i.k===k&&i.t===t);
+(function(){const v=LD();if(!v){intro();return}NQ=v.NQ||30;
+ if(v.S){try{S={pos:v.pos,psel:v.psel,dirty:v.dirty,pend:v.pend,n:v.log.length,N:v.N,lv:v.lv,st:v.st,used:new Set(v.used),sel:v.sel,t0:v.t0,dur:v.dur,phase:v.phase,opts:v.opts,cur:v.cur&&find(...v.cur),log:v.log.map(r=>({it:find(r[0],r[1]),ok:r[2],n:r[3],l:r[4],pick:r[5],opts:r[6],sel:r[7]}))};
+  if(S.log.some(r=>!r.it||!r.opts)||(!S.cur&&S.phase!=='res')||typeof v.pos!=='number')throw 0;
+  if(S.phase==='res'){calc();result()}else{showQ();if(S.sel!=null){document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',+o.dataset.i===S.sel));$('#cf').disabled=false}}}catch(e){S=null;intro();return}}else intro();
+ const y=v.y||0;[60,400,900].forEach(t=>setTimeout(()=>scrollTo(0,y),t))})();
+</script></body></html>
